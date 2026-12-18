@@ -1,20 +1,22 @@
+
 <?php
 
-$host = "sql305.infinityfree.com"; // parfois fourni par l'hébergeur
-$dbname = "if0_42261354_gestion_mangazin";
-$user = "if0_42261354";
-$password = "C2o0d0e1";
+$host = "localhost";
+$dbname = "gestion_boutique";
+$user = "root";
+$password = "";
 
 try {
     $PDO = new PDO(
-    "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-    $user,
-    $password
-);
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $user,
+        $password
+    );
+
     $PDO->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-} 
-catch(PDOException $e) {
-    die($e->getMessage());
+} catch(PDOException $e) {
+    die("Erreur de connexion : " . $e->getMessage());
 }
+
 ?>
